@@ -1,0 +1,83 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Smooth Scrolling for Navigation Links
+    const navLinks = document.querySelectorAll('#navbar a[href^="#"]');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                // Scroll smoothly to the target section
+                window.scrollTo({
+                    top: targetSection.offsetTop - document.getElementById('header').offsetHeight, // Offset by header height
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // 2. Dynamic Footer Year
+    const currentYearElement = document.getElementById('current-year');
+    if (currentYearElement) {
+        currentYearElement.textContent = new Date().getFullYear();
+    }
+
+    // 3. Portfolio Gallery Loader (Loads images based on alphabetical filename)
+    const gallery = document.getElementById('gallery');
+    const imageCount = 5;
+    const imageFilenames = [];
+
+    // Generate filenames: image01.jpg, image02.jpg, ...
+    for (let i = 1; i <= imageCount; i++) {
+        imageFilenames.push(`image${i.toString().padStart(2, '0')}.jpg`);
+    }
+
+    if (gallery) {
+        imageFilenames.forEach(filename => {
+            const item = document.createElement('div');
+            item.className = 'portfolio-item';
+            
+            const img = document.createElement('img');
+            img.src = `images/${filename}`;
+            img.alt = `Portfolio Example ${filename}`;
+            
+            item.appendChild(img);
+            gallery.appendChild(item);
+        });
+    }
+
+    // 4. Contact Form Submission (Placeholder - In a real app, this sends data to a backend server)
+    const contactForm = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic Form Validation (HTML 'required' handles most)
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                formMessage.textContent = 'Please fill out all fields.';
+                formMessage.style.color = 'red';
+                return;
+            }
+
+            // Simulate form submission success
+            console.log('Form Data:', { name, email, message });
+            
+            // Display success message and clear form
+            formMessage.textContent = 'Thank you for your inquiry! We will be in touch shortly.';
+            formMessage.style.color = 'var(--color-secondary)';
+            contactForm.reset();
+
+            // Clear message after a few seconds
+            setTimeout(() => {
+                formMessage.textContent = '';
+            }, 5000);
+        });
+    }
+});
